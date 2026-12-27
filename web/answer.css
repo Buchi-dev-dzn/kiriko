@@ -1,0 +1,36 @@
+/* Base look of every answer. A cut's own style and your custom CSS are applied after this. */
+:host { display: block; container-type: inline-size; }
+.body { font-size: 1.0625rem; line-height: 1.68; color: var(--ink); overflow-wrap: anywhere; }
+.body > :first-child { margin-top: 0; }
+.body > :last-child { margin-bottom: 0; }
+p, ul, ol, pre, blockquote { margin: 0 0 1em; }
+h1, h2, h3, h4 { line-height: 1.3; margin: 1.7em 0 .5em; font-weight: 650; }
+h1, h2 { font-size: 1.28em; }
+h3 { font-size: 1.08em; }
+h4 { font-size: 1em; }
+ul, ol { padding-left: 1.35em; }
+li { margin: .3em 0; }
+li::marker { color: var(--glass-text); }
+strong { font-weight: 680; }
+a { color: var(--glass-text); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:focus-visible { outline: 2px solid var(--cut); outline-offset: 2px; }
+code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--tint); padding: .12em .35em; border-radius: 3px; }
+pre { background: var(--tint); padding: .9em 1.1em; border-radius: 4px; overflow-x: auto; margin-top: .6em; }
+pre code { background: none; padding: 0; overflow-wrap: normal; }
+blockquote { padding-left: 1em; border-left: 3px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; width: 100%; font-size: .95em; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: .7em .9em .7em 0; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+.scroll { overflow-x: auto; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.6em 0; }
+.cite {
+  display: inline-block; min-width: 1.45em; padding: 0 .3em; margin: 0 .12em; box-sizing: border-box;
+  font-size: .72em; line-height: 1.5; font-weight: 600; text-align: center; vertical-align: .18em;
+  color: var(--glass-text); background: var(--tint); border-radius: 3px; text-decoration: none;
+}
+.cite:hover, .cite:focus-visible { background: var(--glass); color: #fff; }
+.live > :last-child::after {
+  content: ""; display: inline-block; width: .5em; height: .5em; margin-left: .45em; rotate: 45deg;
+  background: var(--cut); animation: turn 1.1s ease-in-out infinite;
+}
+@keyframes turn { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .live > :last-child::after { animation: none; } }

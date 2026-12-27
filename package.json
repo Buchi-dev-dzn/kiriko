@@ -1,0 +1,48 @@
+{
+  "name": "kiriko-search",
+  "version": "0.1.0",
+  "description": "A self-hosted answer engine. Ask the web once, cut the answer into any shape you like, using the AI CLI or local model you already have.",
+  "type": "module",
+  "bin": {
+    "kiriko": "bin/kiriko.js"
+  },
+  "files": [
+    "bin",
+    "server",
+    "web",
+    "cuts",
+    "config.example.yaml"
+  ],
+  "scripts": {
+    "start": "node bin/kiriko.js",
+    "dev": "node --watch bin/kiriko.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Buchi-dev-dzn/kiriko.git"
+  },
+  "keywords": [
+    "search",
+    "answer-engine",
+    "self-hosted",
+    "perplexity-alternative",
+    "ollama",
+    "claude",
+    "codex",
+    "searxng",
+    "local-first"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^6.0.1",
+    "@mozilla/readability": "^0.6.0",
+    "dompurify": "^3.5.2",
+    "jsdom": "^31.3.0",
+    "marked": "^18.4.4",
+    "yaml": "^2.9.1"
+  }
+}

@@ -1,0 +1,41 @@
+# Copy to ~/.kiriko/config.yaml and keep only what you need. Every line is optional.
+# Restart Kiriko after a change.
+
+port: 5454
+# host: 0.0.0.0          # let other devices in. Kiriko refuses to start this way without a token
+# token: a-long-secret   # then open http://<host>:5454/?token=a-long-secret once per browser
+# allowed_hosts: [kiriko.home.arpa]   # names you reach it by, for example behind a reverse proxy
+
+search:
+  # searxng_url: http://localhost:8888   # this address is found without configuration
+  # brave_key: ...                       # or BRAVE_API_KEY
+  # tavily_key: ...                      # or TAVILY_API_KEY
+
+providers:
+  # Claude Code, Codex, Ollama and LM Studio are found on their own.
+  # OPENAI_API_KEY and OPENROUTER_API_KEY switch on those two.
+
+  # Change a built-in one, or remove it with `false`:
+  claude:
+    models: [sonnet, haiku, opus]
+  # codex: false
+  # ollama:
+  #   base_url: http://192.168.1.20:11434
+  #   num_ctx: 32768
+
+  # Any command that takes a prompt and prints an answer. {model}, {system} and {prompt}
+  # are filled in. Without {prompt}, the prompt arrives on stdin.
+  # The command reads text from the open web, so switch off any tools it has.
+  # llm:
+  #   type: command
+  #   label: llm
+  #   command: [llm, -m, "{model}", -s, "{system}"]
+  #   models: [gpt-4o-mini, mistral-small]
+
+  # Any server with an OpenAI-style API: llama.cpp, vLLM, LocalAI, a gateway.
+  # my-server:
+  #   type: openai
+  #   label: My server
+  #   base_url: http://localhost:8080/v1
+  #   api_key_env: MY_SERVER_KEY
+  #   small: true      # send less text, for models with a short context

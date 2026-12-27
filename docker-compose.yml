@@ -1,0 +1,9 @@
+# Optional: a private search engine for Kiriko.
+#   docker compose up -d
+# Then set search.searxng_url to http://localhost:8888 in ~/.kiriko/config.yaml
+services:
+  searxng:
+    image: searxng/searxng:latest
+    ports: ["127.0.0.1:8888:8080"]
+    volumes: ["./searxng/settings.yml:/etc/searxng/settings.yml:ro"]
+    restart: unless-stopped

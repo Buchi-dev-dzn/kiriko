@@ -1,0 +1,9 @@
+# Minimal SearXNG for Kiriko: JSON on, reachable from this machine only.
+use_default_settings: true
+server:
+  # Only used to sign image proxy links, which are off. Change it if you open SearXNG up.
+  secret_key: "kiriko-local-only"
+  limiter: false
+  image_proxy: false
+search:
+  formats: [html, json]
